@@ -1,0 +1,251 @@
+:root {
+  --bg-top: #f6efe4;
+  --bg-bottom: #f0c48c;
+  --card: rgba(29, 38, 58, 0.92);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text-main: #f9f3eb;
+  --text-muted: #f1d5b6;
+  --accent: #ff9f5a;
+  --accent-strong: #ff7846;
+  --accent-soft: rgba(255, 159, 90, 0.18);
+  --button-dark: #273349;
+  --button-border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 24px 80px rgba(37, 25, 17, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.55), transparent 35%),
+    linear-gradient(135deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text-main);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+body::before {
+  width: 18rem;
+  height: 18rem;
+  top: 6%;
+  right: 10%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+body::after {
+  width: 22rem;
+  height: 22rem;
+  bottom: -4rem;
+  left: -3rem;
+  background: rgba(255, 120, 70, 0.15);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.clock-card {
+  width: min(100%, 38rem);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 2rem;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.clock-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -4rem -5rem auto;
+  width: 12rem;
+  height: 12rem;
+  background: radial-gradient(circle, rgba(255, 159, 90, 0.32), transparent 70%);
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+h1 {
+  font-family: "DM Serif Display", serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 4.2rem);
+  line-height: 0.95;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.intro,
+.settings-header p,
+.status-text,
+.session-meta,
+.setting-card small {
+  color: var(--text-muted);
+}
+
+.intro,
+.status-text {
+  max-width: 32rem;
+  line-height: 1.5;
+}
+
+.session-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 0.9rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.session-name {
+  font-weight: 700;
+}
+
+.timer-panel {
+  margin: 1.5rem 0 0.75rem;
+  font-weight: 700;
+  font-size: clamp(4rem, 16vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.08em;
+  display: flex;
+  align-items: baseline;
+}
+
+.timer-separator {
+  color: var(--accent);
+  margin: 0 0.15em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 1.45rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #1f1a17;
+}
+
+.secondary-btn {
+  background: var(--button-dark);
+  color: var(--text-main);
+  border: 1px solid var(--button-border);
+}
+
+.settings {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.settings-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.settings-header p {
+  margin: 0.35rem 0 0;
+  line-height: 1.5;
+}
+
+.setting-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.setting-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 159, 90, 0.16);
+}
+
+.setting-card span {
+  font-weight: 700;
+}
+
+.setting-card input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.9rem;
+  background: rgba(15, 21, 34, 0.48);
+  color: var(--text-main);
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+}
+
+.setting-card input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .clock-card {
+    padding: 1.4rem;
+  }
+
+  .session-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 1.2rem;
+  }
+
+  .setting-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
